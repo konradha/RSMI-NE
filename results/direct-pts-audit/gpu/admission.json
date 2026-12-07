@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-07T10:08:02.754853+00:00",
+  "study": "direct-pts-resident-warm-audit-v1",
+  "hardware": "exactly one L40S, no retries or functions",
+  "image": "im-1aUX0dAUmmZQ583Ohg7Icu",
+  "lifecycle_seconds_max": 2400,
+  "hard_host_cpu": 1,
+  "hard_host_gib": 3,
+  "volume": "anonymous durable Modal Volume v2 (single mount); expires after context exits; at most 1 GiB-month reserved",
+  "egress_reservation_gib": ".25",
+  "rates": {
+    "volume_storage_gib_month_cost": "0.09000",
+    "egress_gib_cost": "0.04000",
+    "cpu_hour_cost_sandbox": "0.141900",
+    "mem_gib_hour_cost_sandbox": "0.024000",
+    "gpu_hour_cost_l40s": "1.99000"
+  },
+  "hourly_usd": "2.203900",
+  "compute_max_usd": "1.469266666666666666666666667",
+  "storage_max_usd": "0.09000",
+  "test_traffic_max_usd": "0.0100000",
+  "aggregate_max_usd": "1.569266666666666666666666667",
+  "files_sha256": {
+    "b08.npz": "ba5c9273e1d500ba3a03c64f25d55200a48a6e6990f1ad6359a735095e5560ac",
+    "b09.npz": "fcce09679f653b8f9616e864780b970c54f73be82355f0cfc178691eae5fa199",
+    "pts_audit_gpu.cu": "41247a741860fdd2f7fdba6e868fc91e266c88e9c2e3910843f7633cc7af3fa7",
+    "pts_audit_gpu_driver.py": "b86c50313cbe533d70674f5ff79afd7a6f1455c238d73e715bc787765ff672eb",
+    "pts_audit_gpu_fixture.py": "2cfbd091ba721d6a98c5fd7921963ba59e2d9eefd35be6c311addc52d1eaedd0",
+    "pts_audit_gpu_worker.py": "08589836002f996d5ede293d969f37cdcf404377a395a7d31842670270ebaf6c",
+    "sm89.cubin": "852f88cfe412d96d07f1f80e2b9dedcc82b546676f9902917c5314ccc2f42276",
+    "pts_audit_gpu_launch.py": "b40696d2524a892aa2c7da966ef8b5373b0fb06f100e9af8eb5f046fe1db09f8"
+  },
+  "modal_sdk": "1.6.4",
+  "cuda_compile": "nvcc 12.8.93 -O3 -std=c++17 -arch=sm_89 -cubin",
+  "protocol": "60 s between completed durable save/next deadline + <=128 R7 sweeps slack in cadence experiment"
+}

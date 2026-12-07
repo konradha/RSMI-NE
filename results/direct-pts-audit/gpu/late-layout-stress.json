@@ -1,0 +1,21 @@
+{
+  "kind": "late_layout_serialization_stress",
+  "b": 9,
+  "r": 7,
+  "n": 1419,
+  "batch": 2048,
+  "nominal_layout_cap": 60000000,
+  "bin_slots": 49,
+  "field_slots": 38,
+  "source_checkpoint": "b9r7.npz",
+  "source_sha256": "8ac952a2bbc1a5360238247076e1f75b37e95a837585f2a34a05f93f2e80fd80",
+  "bytes": 20972394,
+  "artifact_sha256": "d77c24bb96ec66dc3dc0a3e4bac991d8140089e5c161c1d2178231d231664f58",
+  "durable_write_seconds": 0.9736824489999947,
+  "read_and_compare_seconds": 0.21374979700001973,
+  "layout_sha256": "e2903cdff01f420a98cb1a5fd0f789c7df3a4574be4dedfa5b9de717f56cadf3",
+  "stress_source_sha256": "25e84987bac77abdc77f648143e8e6793be0c445b3197b7d154f5146f555c4bb",
+  "no_device_compute": true,
+  "caveat": "Standalone volume-v2 serialization/commit/verified read of replicated real early-array slots. Not late dynamics, not resumable, not measured D2H or cold-cache read. No additional GPU or host allocation; shared existing paid sandbox.",
+  "sandbox": "sb-LnkBN6K4RH6OEmDArsDcr3"
+}

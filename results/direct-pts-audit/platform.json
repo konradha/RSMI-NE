@@ -1,0 +1,16 @@
+{
+  "rate_lookup_utc": "2026-12-07T10:00:41.720585+00:00",
+  "rate_source": "fresh modal.Workspace.from_context().billing.rates(), scoped L40S/CPU/RAM only",
+  "gpu_hour_cost_l40s": 1.99,
+  "sandbox_physical_cpu_per_hour": 0.1419,
+  "sandbox_memory_gib_hour": 0.024,
+  "function_physical_cpu_per_hour": 0.0473,
+  "function_memory_gib_hour": 0.008,
+  "comparison_sandbox": {"L40S": 1,"physical_cpu_cores": 1,"ram_gib": 2,"hour_usd": 2.1799},
+  "comparison_preemptible_function": {"L40S": 1,"physical_cpu_cores": 1,"ram_gib": 2,"hour_usd": 2.0533,"qualification": "arithmetic only; no Function benchmark or cheap-card parity inferred"},
+  "tariff": "Public displayed per-second values rounded; excluding region premiums, storage and egress. Fixed host caps needed to claim fixed hourly rates.",
+  "urls": ["https://modal.com/pricing", "https://modal.com/docs/guide/timeouts", "https://modal.com/docs/guide/preemption", "https://modal.com/docs/guide/sandbox-scale", "https://modal.com/docs/guide/volumes"],
+  "function": "Default 300s, configurable up to 24h execution per attempt, not including queue or setup. GPU Functions preemptible, restart same input; nonpreemptible=True not supported for GPU.",
+  "sandbox": "GPU Sandbox is preemptible too. Ordinary ephemeral/session limit 24h. Do not rely on graceful exit or automatic sandbox replacement. Hard-deadline chunks, a single-writer supervisor and durable state needed for exact resume.",
+  "storage": "Public list: $0.09/GiB-month, egress $0.04/GiB before plan allowances. Volume visibility requires commit/reload; local container FS alone is not a restart plan."
+}

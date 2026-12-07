@@ -1,0 +1,15 @@
+beta,R,observed_cap,original_t_eq,bootstrap_suffix_eq,bootstrap_naive_first_two,naive_later_boot_fail,naive_later_t_fail,bootstrap_only_pass_looks,t_only_pass_looks,looks,early_with_frames,validated_later_boot_fail,validated_later_t_fail,strict_status,strict_end,strict_t_eq,strict_reason,optional_status,optional_end
+2.711111111111,1,65536,128,128,128,False,False,0,0,11,128,False,False,early_validated,512,128,,early_validated,512
+2.711111111111,2,65536,16384,16384,16384,False,False,0,0,11,,False,False,cap_converged,65536,65536,spaced collection not yet complete,cap_converged,65536
+2.711111111111,3,32768,,,,False,False,0,0,10,,False,False,cap_nonconverged,32768,,resolved start separation or drift,cap_nonconverged,32768
+2.711111111111,4,32768,,,,False,False,0,0,10,,False,False,cap_nonconverged,32768,,resolved start separation or drift,cap_nonconverged,32768
+2.711111111111,5,16384,,,,False,False,0,0,9,,False,False,cap_nonconverged,16384,,resolved start separation or drift,cap_nonconverged,16384
+2.711111111111,6,16384,,,,False,False,0,0,9,,False,False,cap_nonconverged,16384,,resolved start separation or drift,cap_nonconverged,16384
+2.711111111111,7,8192,,,,False,False,0,0,8,,False,False,cap_nonconverged,8192,,resolved start separation or drift,cap_nonconverged,8192
+3.05,1,65536,128,128,128,False,False,0,0,11,128,False,False,cap_converged,65536,128,validated bank,early_validated,512
+3.05,2,65536,,,,False,False,0,0,11,,False,False,cap_nonconverged,65536,,equivalence not demonstrated: insufficient precision and/or residual difference,cap_nonconverged,65536
+3.05,3,32768,,,,False,False,0,0,10,,False,False,cap_nonconverged,32768,,resolved start separation or drift,cap_nonconverged,32768
+3.05,4,32768,,,,False,False,0,0,10,,False,False,cap_nonconverged,32768,,resolved start separation or drift,cap_nonconverged,32768
+3.05,5,16384,,,,False,False,0,0,9,,False,False,cap_nonconverged,16384,,resolved start separation or drift,cap_nonconverged,16384
+3.05,6,16384,,,,False,False,0,0,9,,False,False,cap_nonconverged,16384,,resolved start separation or drift,cap_nonconverged,16384
+3.05,7,8192,,,,False,False,0,0,8,,False,False,cap_nonconverged,8192,,resolved start separation or drift,cap_nonconverged,8192

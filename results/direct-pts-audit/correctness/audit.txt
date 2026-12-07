@@ -1,0 +1,182 @@
+DIRECT PTS: CPU / CUDA long-run qualification, frozen engine ec484a4
+
+Decision: do NOT carry the frozen RNG address formula into the campaign. There is
+no 32-bit wrap in the frozen 64-bit absolute attempt formula at 60M sweeps, but
+the formula for addressing random words is not one-to-one. The collisions below
+are exact, not a birthday bound or a failed randomness test. This is a new issue
+for a long campaign, not an assertion that the short pilot was observably biased.
+
+1. Measured physical chain and restart scope
+
+long-chain.json contains the run receipt, source/input hashes, per-stratum counts,
+replay cursors, and trace/state digests. Run: python3 examples/pts_audit_long.py.
+One continuous native C++ call, real pilot b09 parent (96727552529741124,6299),
+center 7567, R=7, reference start, beta=3.05: exactly 600,000 sweeps / 851,400,000
+proposals (1% of the literal cap). 36.4591 process CPU s / 36.4597 wall s on this
+host, including audits. NOT a GPU rate. 435,544 changes accepted; 303,718 equal
+type; 598,410 identical site. H=540 -> 534, unchanged exterior, exact inventory.
+Reuses the original CPU Chain::delta / set without patching them; proposed ordered
+pairs use corrected Philox, Lemire rejection and the old exact u64 threshold law.
+The CPU audit uses the original GPU timing fixture's translated-from-origin site
+order, not the resident benchmark's global-flat rank order: same uniform proposal
+law, not a byte-identical physical trajectory across the two different fixtures.
+
+The independent oracle walks all 8,000 sites in two full periodic Hamiltonians,
+before and after the hypothetical exchange, without reading any energy/neighbor
+cache, changed set, shared neighbor LUT, or even the kernel's neighbor table.
+Verifies running H as well as delta, including rejected proposals. Every 262,139
+attempts starting at zero, plus the first no-op/reject/accept in EACH 50,000-sweep
+stratum. 3,283 comparisons, zero mismatches; all 12 strata contain all three
+outcomes; last checked attempt 851,165,333. Separate independent final numpy H.
+The old <=131,072-attempt check alone would miss almost the entire chain. This
+test is not an upper bound on undetected rare bugs and is NOT an equilibration run.
+
+Two supplementary short restart experiments: seed the measured final lattice at
+high absolute attempt labels; compare one uninterrupted C++ invocation with two
+invocations separated by serializing species, cursor, 64-bit counters, H and sums,
+and identity/digest metadata to disk. Caches are rebuilt from species. Replayed
+8,214 attempts straddling 2^32 (split at 4,294,967,295), then separately 8,192
+ending at exactly 85,140,000,000 (split at 85,139,995,907). Compared EVERY
+(a,b,delta,take), terminal species and all integer stats bitwise; zero mismatches.
+Also checked all 16,406 proposed rank pairs and acceptance outcomes with an
+independent Python Philox implementation using the actual high cursor; split-only
+testing would fail to detect a consistently truncated cursor. These are synthetic
+cursor/accumulator initializations, not evolution through the intervening billions
+of attempts; CPU file round-trip, not a live process preemption or cloud volume test.
+
+2. Frozen RNG and collision witnesses
+
+For attempt t=0,...,cap*n-1: i=t+floor(t/n)*n reserves the unused local subsweep.
+For word-pair p (0-based), the 64-bit input to the final bijective mix is
+  x = ((key XOR 0x5678 XOR (i*0xd1342543de82ef95 mod 2^64)) + p*G) mod 2^64
+with G=0x9e3779b97f4a7c15. CPU key is first 64 bits of a SHA-256 identity hash;
+GPU key=seed XOR (blockIdx.x*G mod 2^64). Splitting a mixed output into two
+32-bit words does not distinguish overlapping inputs. The odd index multiplier
+and additive G are bijections along single coordinates, NOT jointly. Reproduce
+all witnesses with python3 examples/pts_audit_long_indices.py; values, ranks and
+attempt-in-sweep for independent verification in indices.json. Search method:
+for candidate i on one chain and word pair, algebraically undo pair offset, XOR
+and multiply by M^-1 mod 2^64 on the other; retain j<2*n*cap and j%(2*n)<n.
+Both pair 0 and pair 1 are actually read on every proposal, not contrived tails.
+
+- GPU, R7, seed 8027363: chain 0/t 81,105,687 and chain 5/t 42,543,983,315
+  give identical pair-0 input 73926b5cc1882924 and output 0f22f86bafbde87b.
+  Starts differ (id parity). The ENTIRE word sequence for those two proposals
+  matches. This pair-0 alias survives any shared seed.
+- Same GPU chain 16: pair 1 of t 1,067,477 equals pair 0 of t 51,222,355,245:
+  input df69ed3dbc3ced57, output 212fe10f32f72d6e. It is not merely a batch-ID bug.
+- CPU, real b09 R7: pair 1 for pilot chain 0/t 1,549,830 and pair 0 for pilot
+  chain 10/t 43,956,166,659 both yield 45c07ff7f22af948. Key hashes are distinct.
+  All 448 warm pilot dynamical keys and 224 used shuffle keys are distinct (672
+  tested); that finite key check does not imply disjoint RNG input domains.
+- Across old GPU timing cells, ID is just grid position and the seed/attempt are
+  reset. Different betas/radii/physical chains can reuse raw words immediately.
+  Re-batching/reordering or restarting a new tile also reuses IDs unless preserved.
+  Original repeated timing launches reset their input and do not form one trajectory.
+
+3. Frozen index and accumulation audit (CPU.cpp, CPU.py, gpu_kernel.cu,
+   gpu_prepare.py, gpu_measure.py; paths are examples/pts_* in ec484a4)
+
+- Per-chain maxima: 60M * 1419 = 85,140,000,000 attempts (37 bits), legacy
+  proposal index 170,279,998,580 (38 bits). Cell total 174,366,720,000,000
+  (48 bits). Cast BEFORE multiply; do not use uint32 for attempts, offsets,
+  accepted changes, no-ops, same-site counts, or cumulative overlap sums. At
+  R7, 2^32 is reached at zero-based sweep 3,026,756, attempt-in-sweep 532.
+  indices.json gives all 14 bounds. u64 (i*M), pair*G, and finalizer overflow
+  are intentional modulo arithmetic, not themselves a proof of non-overlap.
+- CPU: int sweep/first/last/schedule fit 60M (even 4*60M fits i32). The compiled
+  attempt/index uses early uint64 conversion; local loop i<n fits int. Geometry
+  uses u16 for 0..7999, the midpoint +/-800 LUT is bounded/guarded, corrections
+  int16; m=0..6, neighbor-residual sum S in [-30,18], packed types in 0..2.
+  Full H <=8000*25, int safe. Positive delta <=25+12*9=133 for one vacancy
+  exchange (two endpoint energies reduce to a single occupied energy difference;
+  changing a neighbor count by one changes its penalty by <=9); two occupied
+  species exchange <=24. th[256] is sufficient; <=0 branches short-circuit.
+  Cavity/core instantaneous matches <=1419/7; signed 64-bit sums suffice. Packed
+  bits use shifts 0..7, and all ordered-pair delta table indices <1419^2.
+- Dangerous CPU line 161 denominator: (f==2?n:7)*(sweep-bin_first) multiplies
+  in SIGNED INT before double division -> UB if a whole-cavity R7 bin spans
+  >=1,513,379 sweeps. Actual frozen 64-subbins-per-half grids would NOT overflow
+  even at these caps (largest emitted duration 262,144); a single large tail or
+  half-run bin can. Use e.g. double(sums[f])/(uint64_t(norm)*duration), not a cast
+  after the product. Core denominator 7*60M fits i32. CPU fields+bytes*j also
+  multiplies in signed int: at 178 B/sample and j>=12,064,515 it overflows;
+  means[3*k+f] likewise needs size_t for dense bins. The actual sparse schedules
+  have at most 52 fields/1,280 bins here, so are safe. Host dense trajectory
+  or trace allocations are not. Audit limit is int and checks only an initial
+  window; use absolute uint64 schedule throughout the run.
+- CPU schedule(0,cap) does NOT record terminal mean bins at non-powers of two;
+  for literal 11M / 60M the last edges are 8,388,608 / 33,554,432 and last
+  fields are 8,388,608 / 50,331,648. Old consumer expects end[-1]==cap.
+  Register absolute decision times incl. literal cap and required quarter/half
+  boundaries explicitly; keep exact integer numerator differences and durations.
+  Do not silently round caps or extrapolate an unmeasured terminal window.
+- CPU restart currently uses terminal cavity species, derived immutable key,
+  original frozen exterior, translated layout and absolute SWEEP index. Fine for
+  matching versions/power-of-two extension at sweep/bin boundaries. Not a generic
+  mid-bin/mid-sweep cloud checkpoint: discards/reset partial sums, time cursor,
+  gate history on an arbitrary split unless saved. Missing/mismatched input,
+  key, parameter or executable versions must invalidate, not restart at zero.
+  SHA64 chain/shuffle names are not an injective stream allocation. Pilot
+  CPU/GPU per-proposal word cursor is u32: extreme many rejections can wrap and
+  repeat word zero; negligible statistically, not a formal guarantee. Python
+  old gpu_prepare generator even allows 2^32 PAIRS vs the kernel's 2^32 WORDS.
+- CUDA: old first/t and index use u64; old host always passed first=0, so u64
+  kernel support is not continuation. Width 2048 fits int block ID. size_t(id)*
+  size addresses the row; u16 interior+first-shell indices max 1964, state
+  <=2+4*6, first shell count correctly initialized from the entire periodic
+  torus. Shared buffer <=1965 B/warp, neighbor offsets <=8513, warp shifts
+  bounded. Lane lookahead (<=31 unused tail attempts) fits in u64; only the
+  live k lanes' proposals enter the chain. Local energy/reduction fits int.
+- unsigned steps, group, accepted and counts[id] in original GPU are per-LAUNCH
+  only. Lifetime 85.14B cannot be passed in c_uint; host marshalling can silently
+  narrow. group+=32 can even loop forever when steps>2^32-32. Bound chunks well
+  below this, preserve cumulative u64 on-device. host sum(acc) is a Python int
+  but does not restore prior counters. Old trace id*steps+group+k executes in
+  uint32, wrapping at >2^32 records, i.e. steps>2,097,152 at width 2048.
+  Use size_t(id)*limited_trace+local_offset; bounded short test windows only.
+  int4 full trace at 60M R7 would be 2,789,867,520,000,000 bytes for the cell!
+  Old Python length/trace allocation products use Python ints and device size_t;
+  not protection against the kernel's smaller index type or exhausted GPU RAM.
+
+4. Revised domain, what is guaranteed, and restart contract
+
+Philox4x32-10, fixed campaign key 0x4e482d4155444954 as two uint32 (lo,hi).
+Counter lanes [t_lo,t_hi,stable_stream_id,wordblock]. stream_id=
+  (((((b-8)*7+(R-1))*128+parent_rank)*8+center_rank)*2+start),
+b in {8,9}, R=1..7, parent=0..127, center=0..7, start=0,1. Enumerated 28,672
+unique ranks from 0 to 28,671 inclusive. Ranks index an immutable manifest,
+not current block order; never freshly number surviving chains after a gate.
+Wordblock starts at 0 each absolute attempt; four sequential 32-bit words x,y,z,w,
+increment block as needed for exact Lemire multiply/reject on BOTH endpoints,
+then draw Metropolis uint64 high-word first. Fail closed before wrapping wordblock.
+Absolute attempt+chunk must be checked against cap*n before launch. The GPU's
+unused tail lanes can evaluate Philox values but do not consume them for a move.
+Shuffle uses a distinct generator/domain, not the move counter; freeze starting
+species, generator provenance and its roster with the input manifest. Do not assign
+another independent campaign/replica the same key+rank domain.
+
+For fixed key, the input concatenation is injective within those ranges, and
+Philox is a permutation on 128-bit blocks. This guarantees no reused move input
+or identical full output block from distinct live tuples, NOT that all 32/64-bit
+words or sampled sites differ, nor statistical independence of all trajectories.
+Both C++ and independent Python passed the three published Random123 Philox4x32-10
+known-answer vectors (all-0, all-1, digits of pi); compared 72 extra blocks near
+2^32, terminal t and wordblock UINT32_MAX. Long run consumed 234 extra blocks.
+Reference: https://github.com/DEShawResearch/random123/blob/main/tests/kat_vectors
+
+On GPU use resident states+shell counts, 64-bit per-chain absolute next cursor,
+completed sweeps, accepted changes, energy/offset and exact overlap numerators.
+Persist immutable hashes (reference/roster/order, Hamiltonian, thresholds, kernel,
+RNG schema/key), generation and parent/start ranks, completed observations/bins,
+gate/fields collected and logical sample IDs. Restore newest *complete, validated*
+generation, fail closed on mismatched shape, epoch, checksum or identity, verify
+cursor=n*sweeps on a sweep boundary, inventory, frozen exterior and H before use.
+Recompute derived caches only from restored species and immutable exterior. Advance
+from that cursor; never count repeated work twice. Commit checkpoint before
+advertising the new last-complete generation, immutably publish any output keyed
+by (cell,chain,absolute sweep), retain previous valid generation. The original
+pilot's local .partial.npz rename does not establish remote durability/atomicity,
+restart after hard kill, or idempotent output publication. See separate resident
+GPU/volume measurements for the implementation actually timed; CPU validation
+alone establishes none of the platform durability or end-to-end rate claims.

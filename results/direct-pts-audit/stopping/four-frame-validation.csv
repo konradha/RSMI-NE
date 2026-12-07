@@ -1,0 +1,4 @@
+beta,R,t_eq,validated_at,four_frame_contrasts_pass
+2.711111111111,1,128,512,True
+2.711111111111,2,16384,65536,False
+3.05,1,128,512,True

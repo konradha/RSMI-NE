@@ -1,0 +1,308 @@
+{
+  "scope": "Offline warm archive audit. No dynamics, GPU, training or paid work.",
+  "nonlocal_Q": "[same occupied origin species count - 2340] / [6000 - 2340]. First crossing of mean Q <= exp(-1).",
+  "assumption": "Aging PASS supports, but cannot prove, stationary nonlocal bulk dynamics for t0 >= candidate. One bulk sweep = 8000 attempted swaps, not one cavity sweep.",
+  "bootstrap": "20000 PCG64 paired-parent percentile draws per beta, same parent resamples across lags. Intervals pointwise, not shape/cadence uncertainty.",
+  "cells": [
+    {
+      "study": "l20-b2711-double-v1",
+      "beta": "2.711111111111",
+      "gate": {
+        "candidate": 5518336,
+        "older": 12541952,
+        "physical_lags": [
+          11714,
+          117135,
+          1171354,
+          11713536
+        ],
+        "gate": "PASS",
+        "parents": 64,
+        "count_pass": 10,
+        "exceptions": [],
+        "bootstrap_critical": 2.715045704684364,
+        "parent_means_sha256": "bdcd84df487d619b186aa36608c51b40030da94dc2af801aa7c6c624e9705367",
+        "intervals_sha256": "058c188bb36fb3713871ef513df274355a40efd361f5e6769e4e272d8df5925c",
+        "verdict_sha256": "112f864cd777278f7ed0773b8126c40b6070085704612d4036005167da26f971"
+      },
+      "cap": 11000000,
+      "exact_twice_candidate": 11036672,
+      "cap_minus_exact_double": -36672,
+      "cap_over_twice_candidate": 0.9966772592317684,
+      "composition_vac_A_B": [
+        2000,
+        2400,
+        3600
+      ],
+      "independent_export_ids": 16384,
+      "export_seed_counts": {
+        "2151160838659534542": 16320,
+        "16754966904117998283": 64
+      },
+      "export_sha256": "d6d8ad2476edae426a48ad94c1a324aa992d7b3a61d505795f324009f61ba87d",
+      "train_parents": 8192,
+      "train_mask_sha256": "27415a32a73d6c3e547eeb8796e061a6d71711244ea2f9b2a93b1d2c43fc1754",
+      "probe_head_sha256": "471c43cc990b9dfeeb84c685c8beaace89b8f19d05522a1602921842258985cd",
+      "probe_plan_sha256": "9ea072b6452d681391110168eb1ae616450c1b113ea38980003f9068f95d41dc",
+      "protocol_sha256": "358e1d107051dcf6a4e976a9c3797bcdc55f307ea136abfe09deabfb1b1d41cb",
+      "probe_committed_sweep_marks": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288,
+        1000000,
+        5518336,
+        12541952
+      ],
+      "eligible_snapshots": {
+        "5518336": "00000000000005518336-e2046e93c9d32895092c2f52c3bde314cd6e16c4dd4166daf079245d2311266c.npz",
+        "12541952": "00000000000012541952-70dc0795b42d80c68a7c866b341c8dc1779324739bc9ef8b4b29698a50a1fea2.npz"
+      },
+      "production_batches_checked": 115,
+      "postcandidate_production_frames": 0,
+      "nonlocal_parent_boot_seed": 890108,
+      "short_lag_limit": "Q(0)=1 exactly; first nonzero retained post-admission lag is already below 1/e. Do not interpolate from zero.",
+      "positive_lags": [
+        7023616
+      ],
+      "tau_bracket_sweeps": [
+        0,
+        7023616
+      ],
+      "tau_lower_endpoint_open": true,
+      "bootstrap_draws_with_same_bracket": 20000,
+      "cap_over_empirical_tau_upper": 1.566144846187491,
+      "paper_comparison": {
+        "s4_nonlocal_log_linear_sweeps": 22383.14293302695,
+        "supported_interpolation": true,
+        "method": "interpolation in beta of log(tau)",
+        "cap_over_s4_value": 491.4412615294162,
+        "archived_local_physical_tau": 1857140.1067506287,
+        "archived_local_ci95": [
+          1785095.7443787947,
+          1930980.448637258
+        ],
+        "archived_local_comparison_figures": [
+          {
+            "figure": "NH20_F3",
+            "beta": "2.711111111111",
+            "observed_tau": "1857140.1067506287",
+            "reference_log_interpolated_tau": "1756935.3674226366",
+            "observed_over_reference": "1.0570338221803737",
+            "lag_low": "1171354",
+            "lag_high": "11713536"
+          },
+          {
+            "figure": "NB24_F1c",
+            "beta": "2.711111111111",
+            "observed_tau": "1857140.1067506287",
+            "reference_log_interpolated_tau": "1764301.9069412758",
+            "observed_over_reference": "1.0526203590463177",
+            "lag_low": "1171354",
+            "lag_high": "11713536"
+          }
+        ]
+      }
+    },
+    {
+      "study": "l20-b305-production-v1",
+      "beta": "3.05",
+      "gate": {
+        "candidate": 29758208,
+        "older": 67632384,
+        "physical_lags": [
+          523681,
+          5236813,
+          52368128,
+          523681280
+        ],
+        "gate": "PASS",
+        "parents": 32,
+        "count_pass": 10,
+        "exceptions": [],
+        "bootstrap_critical": 2.7219830932992735,
+        "parent_means_sha256": "2a084e5021cd471d1fe3b4d7865b0f935810ab0e45853cc03f85bff6933ab885",
+        "intervals_sha256": "6e155617f26cf88881112aea9cf45c2c8a7c30a7a4f5893701ac91f59563aa01",
+        "verdict_sha256": "f5017135471a24f20866bf494d3dfe38ec8ae21123fde23a8afbf7620a5137ae"
+      },
+      "cap": 60000000,
+      "exact_twice_candidate": 59516416,
+      "cap_minus_exact_double": 483584,
+      "cap_over_twice_candidate": 1.0081252204433815,
+      "composition_vac_A_B": [
+        2000,
+        2400,
+        3600
+      ],
+      "independent_export_ids": 16384,
+      "export_seed_counts": {
+        "96727552529741124": 16352,
+        "10340572510626563035": 32
+      },
+      "export_sha256": "f1ec9cb1dc837d58e9be4914dfc0b3cfb5760ece2f4e2ce995a0bc3e03261dca",
+      "train_parents": 8192,
+      "train_mask_sha256": "9d7b82fa8195542c29143cbabc1f0a4eeffac6fe2dabd2a4613ae0add87e37be",
+      "probe_head_sha256": "6a1e3cd300dd587b03565733516361c36a1534aafe6932c8e257d0604a9b1d75",
+      "probe_plan_sha256": "80d93e67139bf53bc8ddb2e872c5942611c8aad77d28dbd4792799f1e969b015",
+      "protocol_sha256": "fb7b533d9dd4d3c4bc5089e013004ab348ad46f19f6120c55e8ce68c15ed3a29",
+      "probe_committed_sweep_marks": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        4864,
+        8192,
+        9472,
+        11264,
+        16384,
+        16640,
+        32768,
+        37888,
+        65536,
+        70144,
+        131072,
+        159488,
+        262144,
+        378368,
+        524288,
+        860160,
+        1000000,
+        2759168,
+        6270976,
+        29758208,
+        47492908,
+        67632384
+      ],
+      "eligible_snapshots": {
+        "29758208": "00000000000029758208-92cab5d45c628bc7148fccd86734cac935d4eda1fb8acfba2234a85417aebf0e.npz",
+        "47492908": "00000000000047492908-85d6169223f9c838ce777249e9ef85ef0860654e9564a03fd91319073eb5e368.npz",
+        "67632384": "00000000000067632384-aeff41115ae1206adc604e54c8f7f897899b8c011923ede79c010ef938b273c9.npz"
+      },
+      "production_batches_checked": 116,
+      "postcandidate_production_frames": 0,
+      "nonlocal_parent_boot_seed": 890109,
+      "short_lag_limit": "Q(0)=1 exactly; first nonzero retained post-admission lag is already below 1/e. Do not interpolate from zero.",
+      "positive_lags": [
+        17734700,
+        20139476,
+        37874176
+      ],
+      "tau_bracket_sweeps": [
+        0,
+        17734700
+      ],
+      "tau_lower_endpoint_open": true,
+      "bootstrap_draws_with_same_bracket": 20000,
+      "cap_over_empirical_tau_upper": 3.383197911439156,
+      "paper_comparison": {
+        "s4_nonlocal_log_linear_sweeps": 204977.1429232182,
+        "supported_interpolation": false,
+        "method": "warm-anchor extrapolation only; not a measured or bracketed paper value",
+        "cap_over_s4_value": 292.7155640103503,
+        "archived_local_physical_tau": 65818717.97802307,
+        "archived_local_ci95": [
+          60030041.7667542,
+          71638578.4548939
+        ],
+        "archived_local_comparison_figures": [
+          {
+            "figure": "NB24_F1c",
+            "beta": "3.05",
+            "observed_tau": "65818717.97802307",
+            "reference_log_interpolated_tau": "70901558.50822942",
+            "observed_over_reference": "0.9283113003839486",
+            "lag_low": "52368128",
+            "lag_high": "103618249"
+          }
+        ]
+      }
+    }
+  ],
+  "excluded_original_2711": {
+    "candidate": 2759168,
+    "older": 6270976,
+    "physical_lags": [
+      11714,
+      117135,
+      1171354,
+      11713536
+    ],
+    "gate": "INCONCLUSIVE",
+    "parents": 32,
+    "count_pass": 9,
+    "exceptions": [
+      {
+        "beta_index": "8",
+        "beta": "2.711111111111",
+        "endpoint": "Q_older_minus_candidate",
+        "local_sweep": "1171354",
+        "parents": "32",
+        "children_per_age_per_parent": "1",
+        "mean": "-0.01725580601092897",
+        "parent_se": "0.012486049923346489",
+        "critical": "2.716278626741884",
+        "lo95_simultaneous": "-0.05117139655014718",
+        "hi95_simultaneous": "0.016659784528289236",
+        "lower_margin": "-0.05",
+        "upper_margin": "0.05",
+        "outcome": "INCONCLUSIVE"
+      }
+    ],
+    "bootstrap_critical": 2.716278626741884,
+    "parent_means_sha256": "2a084e5021cd471d1fe3b4d7865b0f935810ab0e45853cc03f85bff6933ab885",
+    "intervals_sha256": "6e155617f26cf88881112aea9cf45c2c8a7c30a7a4f5893701ac91f59563aa01",
+    "verdict_sha256": "f5017135471a24f20866bf494d3dfe38ec8ae21123fde23a8afbf7620a5137ae"
+  },
+  "paper": {
+    "source": "https://arxiv.org/html/2003.02872v2#S0.F4a",
+    "figure": "NH 2020 supplemental Fig. S4 (non-local, L=20), not main Fig. 3",
+    "file": "LGM_L5-20_particle_relaxation_time.pdf",
+    "pdf_sha256": "ae52359d8ff76e33d33e911e046e82ffe2c6954039f0da29d8c900e8a648064d",
+    "warm_marker_centers_and_calibrated_coordinates": [
+      {
+        "x": 2242.5,
+        "y": 1115,
+        "beta": 2.5925925925925926,
+        "tau": 10317.139957885878
+      },
+      {
+        "x": 2518,
+        "y": 1284.5,
+        "beta": 2.916519694297472,
+        "tau": 85680.37447006644
+      }
+    ],
+    "calibration": "beta = 1 + (x-888)/850.5; log10(tau) = (y-375)*8/1475, native PDF space before 0.1 transform.",
+    "local_tables_sha256": {
+      "comparison-tau.csv": "dacd696b24790bccd12c43e808b9b057de86edda06a7918cd3b335cd4c70334c",
+      "dynamics_tau.csv": "c00632510e30604153be28abcf7a04f927ebf346f00d0d22e52c96008ab3d0d5"
+    }
+  }
+}

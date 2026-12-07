@@ -1,0 +1,198 @@
+{
+  "status": "complete: bounded warm feasibility audit only; no production launch or inference of physical convergence",
+  "study": "direct-pts-resident-warm-audit-v1",
+  "device": {
+    "kind": "device",
+    "name": "NVIDIA L40S",
+    "compute_capability": 89,
+    "driver_version": 13050,
+    "sm_count": 142,
+    "device_uuid": "1f8b0c7af8ecb70d722a049f361b3657",
+    "warp": 32
+  },
+  "hashes_sha256": {
+    "examples/pts_audit_gpu_receipt.py": "7818c73341997e52e30db6e1a40ae8379f2ec38674b72e9bc2cf6aebd1a94b06",
+    "examples/pts_audit_gpu_late.py": "25e84987bac77abdc77f648143e8e6793be0c445b3197b7d154f5146f555c4bb",
+    "examples/pts_audit_gpu_gate_replay.py": "69a6dbabeddea5afc3c94e6ab57b5b8b281473108d950fb1a995712883d342c7",
+    "examples/pts_audit_gpu_worker.py": "08589836002f996d5ede293d969f37cdcf404377a395a7d31842670270ebaf6c",
+    "examples/pts_audit_gpu_fixture.py": "2cfbd091ba721d6a98c5fd7921963ba59e2d9eefd35be6c311addc52d1eaedd0",
+    "examples/pts_audit_gpu_driver.py": "b86c50313cbe533d70674f5ff79afd7a6f1455c238d73e715bc787765ff672eb",
+    "examples/pts_audit_gpu_launch.py": "b40696d2524a892aa2c7da966ef8b5373b0fb06f100e9af8eb5f046fe1db09f8",
+    "examples/pts_audit_gpu.cu": "41247a741860fdd2f7fdba6e868fc91e266c88e9c2e3910843f7633cc7af3fa7",
+    "results/direct-pts-audit/gpu/resident.csv": "351fe789af60162c47b3021289ca8d5c413eff17cb299fea1aabe994e9a7f3ff",
+    "results/direct-pts-audit/gpu/admission.json": "dc531211049b6fcdd94af16ffbfa4edca7c75d370933afe4a85cbba9d8cbef82",
+    "results/direct-pts-audit/gpu/lifecycle.json": "22385970c9c57b82cad63f5121466da5b9fcb0e99ac2ee93283d034adfe655ac",
+    "results/direct-pts-audit/gpu/L40S.jsonl": "424c7edcfcb20b5de6f00525731410bcc9657f9016658c8c9e0ab08175afaf31",
+    "results/direct-pts-audit/gpu/late-layout-stress.json": "848554e4906fb393b45c8f35962983250dbcec26e8f03b358c760e10ef7d4b61",
+    "results/direct-pts-audit/gpu/receipt-public.pem": "247effa96ee9730542cd98ca04148ac94bffdadc759c1620534d6bc18c8ad50f"
+  },
+  "input_and_binary_hashes": {
+    "b08.npz": "ba5c9273e1d500ba3a03c64f25d55200a48a6e6990f1ad6359a735095e5560ac",
+    "b09.npz": "fcce09679f653b8f9616e864780b970c54f73be82355f0cfc178691eae5fa199",
+    "pts_audit_gpu.cu": "41247a741860fdd2f7fdba6e868fc91e266c88e9c2e3910843f7633cc7af3fa7",
+    "pts_audit_gpu_driver.py": "b86c50313cbe533d70674f5ff79afd7a6f1455c238d73e715bc787765ff672eb",
+    "pts_audit_gpu_fixture.py": "2cfbd091ba721d6a98c5fd7921963ba59e2d9eefd35be6c311addc52d1eaedd0",
+    "pts_audit_gpu_worker.py": "08589836002f996d5ede293d969f37cdcf404377a395a7d31842670270ebaf6c",
+    "sm89.cubin": "852f88cfe412d96d07f1f80e2b9dedcc82b546676f9902917c5314ccc2f42276",
+    "pts_audit_gpu_launch.py": "b40696d2524a892aa2c7da966ef8b5373b0fb06f100e9af8eb5f046fe1db09f8"
+  },
+  "sandbox": "sb-LnkBN6K4RH6OEmDArsDcr3",
+  "configuration": "One warp per real identified cavity; 128 independently drawn parent records x 8 actual centers x two inventory-preserving starts in every timed cell. Input/geometry/H2D staged once, state/counters retained on device across arbitrary sweep chunks. Kernel and observations never substitute an inferred accepted-move rate for completed attempts.",
+  "protocol": "Uniform global C-flat interior rank draws with replacement (native Lemire multiply/reject); same site/type=no-op; exact full periodic NH energy with first-shell frozen contributions; strict 64-bit positive-delta threshold floor(2^64 exp(-decimal_beta*dE)). Observe 7-site core species/occupation + all-interior species match EVERY sweep; integrate in U64. Device parent reductions and per-center/start cumulative bins permit exact windows, not just endpoint comparisons.",
+  "rng": "Philox4x32-10 with constant 64-bit campaign key 0x4e482d4155444954, least-significant key word first. Counter (attempt lo,attempt hi,stream_id,wordblock); use x,y,z,w in order and trap rather than carry exhausted wordblock into another attempt. Immutable sid=((((b-8)*7+(R-1))*128+parent_rank)*8+center_rank)*2+start. Rejected rank draws consume only further words from this same attempt. PCG64/SeedSequence separate fixed per-stream init domain 0x5045524d. Pilot legacy streams NOT reused; see ../correctness/indices.json for actual within-cap legacy collisions.",
+  "qualification": {
+    "kind": "qualified",
+    "cases": 14,
+    "chains_each": 2,
+    "full_H_trials": 26456,
+    "end_sweeps_compared": 88,
+    "zero_delta_trials": 10683,
+    "positive_delta_rejects": 14440,
+    "accepted_unlike": 2584,
+    "low_word_boundary_crossings": 14,
+    "largest_attempt_cursor": 85140002838,
+    "zero_key_known_vector": [
+      1713891541,
+      3781805453,
+      3159862348,
+      2600524760
+    ],
+    "matched": "every ranked proposal, full-H delta, accept; final full interior+halo packed bytes; direct cumulative counters/energy ledger; all three integrated observables and global-order bit field"
+  },
+  "long_validation": {
+    "kind": "long_chain",
+    "beta": "3.05",
+    "r": 7,
+    "n": 1419,
+    "batch": 1,
+    "sweeps": 600000,
+    "completed_attempts": 851400000,
+    "accepted": 794920,
+    "kernel_seconds": 228.35536547851564,
+    "wall_seconds_including_cpu_checks": 229.265171475,
+    "active_ns": 228353003520,
+    "initial_H": 514,
+    "final_H": 538,
+    "end_of_sweep_overlap_sums": [
+      2727887,
+      3513462,
+      689801558
+    ],
+    "full_H_trial_deltas": 5760,
+    "noop_reject_accept": [
+      2069,
+      3680,
+      11
+    ],
+    "parent_id": [
+      96727552529741124,
+      3749
+    ],
+    "center": 3776,
+    "stream_id": 26624,
+    "matched": true
+  },
+  "checkpoint_replay": {
+    "kind": "replay",
+    "digest": "4ee2af55bd2565c015a129bde01d735fcc6b062cf10cabd89172a24edc25a61f",
+    "fresh_process": true,
+    "restored_sweep": 769,
+    "end_sweep": 1024,
+    "elapsed_read_restore_seconds": 0.5069738360000002,
+    "matched_members": "full interior+halo state; all seven counters, partial/cumulative sums, every per-start/parent bin and saved mask",
+    "uninterrupted_sha256": "4ee2af55bd2565c015a129bde01d735fcc6b062cf10cabd89172a24edc25a61f",
+    "matched": true
+  },
+  "checkpoint": "Single-writer uncompressed NPZ. Download state with all cached counts + absolute attempts/sweeps, accept/energy counters, current cumulative sums, measured active times. Save history of per-chain and on-device parent numerators, optional global-order match bitmasks, plan, stable IDs, actual parent IDs/centers, key, packet SHA256, cubin/source hashes. Rebuild immutable geometry/ref/thresholds from exact fixed packet; validate hashes and identity. fsync pending file, rename, sync Modal v2 mount commits the snapshot. Test included complete reads from separate Volume API + fresh-process replay. Active time is performance telemetry, hence intentionally excluded from bit-exact stochastic continuation comparison.",
+  "checkpoint_interval_seconds": 60,
+  "cadence": [
+    {
+      "kind": "cadence",
+      "period": 1,
+      "beta": "3.05",
+      "r": 7,
+      "n": 1419,
+      "batch": 2048,
+      "start_sweep": 0,
+      "end_sweep": 125568,
+      "measured_attempts": 364914671616,
+      "target_seconds": 60,
+      "resident_wall_seconds": 60.045133135000015,
+      "kernel_seconds": 59.95316271543489,
+      "launches": 987,
+      "max_chunk_sweeps": 128,
+      "durable_write_seconds": 1.1911598220000315,
+      "read_seconds": 0.47882122499999014,
+      "bytes": 7087442,
+      "sha256": "e88b3482763d1c62277fcb3c16912f6020b9d41e528f79fa1c1e22ee4ddb447f",
+      "artifact": "cadence.npz",
+      "exact": true
+    },
+    {
+      "kind": "cadence",
+      "period": 2,
+      "beta": "3.05",
+      "r": 7,
+      "n": 1419,
+      "batch": 2048,
+      "start_sweep": 125568,
+      "end_sweep": 250752,
+      "measured_attempts": 363798724608,
+      "target_seconds": 60,
+      "resident_wall_seconds": 60.00397247500001,
+      "kernel_seconds": 59.92776438903809,
+      "launches": 978,
+      "max_chunk_sweeps": 128,
+      "durable_write_seconds": 0.8655537999999865,
+      "read_seconds": 0.47974513399998386,
+      "bytes": 7199110,
+      "sha256": "4892c8b21d3c165122d441e729d18bffff5bfcd79bba805141a6f42192bae00b",
+      "artifact": "cadence.npz",
+      "exact": true
+    }
+  ],
+  "late_serialization_stress": {
+    "kind": "late_layout_serialization_stress",
+    "b": 9,
+    "r": 7,
+    "n": 1419,
+    "batch": 2048,
+    "nominal_layout_cap": 60000000,
+    "bin_slots": 49,
+    "field_slots": 38,
+    "source_checkpoint": "b9r7.npz",
+    "source_sha256": "8ac952a2bbc1a5360238247076e1f75b37e95a837585f2a34a05f93f2e80fd80",
+    "bytes": 20972394,
+    "artifact_sha256": "d77c24bb96ec66dc3dc0a3e4bac991d8140089e5c161c1d2178231d231664f58",
+    "durable_write_seconds": 0.9736824489999947,
+    "read_and_compare_seconds": 0.21374979700001973,
+    "layout_sha256": "e2903cdff01f420a98cb1a5fd0f789c7df3a4574be4dedfa5b9de717f56cadf3",
+    "stress_source_sha256": "25e84987bac77abdc77f648143e8e6793be0c445b3197b7d154f5146f555c4bb",
+    "no_device_compute": true,
+    "caveat": "Standalone volume-v2 serialization/commit/verified read of replicated real early-array slots. Not late dynamics, not resumable, not measured D2H or cold-cache read. No additional GPU or host allocation; shared existing paid sandbox.",
+    "sandbox": "sb-LnkBN6K4RH6OEmDArsDcr3"
+  },
+  "statistical_limits": "No fee-based production trial. Observed real early acceptance and throughput are not guarantees about equilibrated, late-time or other-temperature dynamics. Pilot RNG invalid as a global production addressing scheme. Cadence budget should use actual durable write, not restart reads on every save. Full late-layout serialization stress, if present, replicates early payloads and is not late physical data. Distributed cache warmth not controlled; fresh process is not a new hardware failure domain. All use of the L40S and host, including optional serialization sidecar, is contained in the one non-restarting sandbox.",
+  "accounting": {
+    "reserved_max_usd": "1.569266666666666666666666667",
+    "client_request_to_teardown_seconds": 383.0177036537789,
+    "all_in_hourly_usd": "2.203900",
+    "observed_compute_usd_at_client_duration": "0.2344813103007120326972222222",
+    "conservative_observed_estimate_including_FULL_storage_and_egress_reservation": "0.3344813103007120326972222222",
+    "volume_final_primary_files_bytes": 46231170,
+    "external_reads": [
+      {
+        "file": "b8r1.npz",
+        "bytes": 1336400,
+        "sha256": "f0f3d3d2bf3cf5abf56942e34ab389787a49f3b0ade56e47b8a14731b51a8d8c"
+      },
+      {
+        "file": "cadence.npz",
+        "bytes": 7199110,
+        "sha256": "4892c8b21d3c165122d441e729d18bffff5bfcd79bba805141a6f42192bae00b"
+      }
+    ],
+    "invoice": "not retrieved; no account-wide attribution claimed"
+  },
+  "signature": "Self-attested Ed25519 integrity receipt, not a provider signature. Decode receipt.sig.b64 and verify with openssl pkeyutl -verify -pubin -inkey receipt-public.pem -rawin -in receipt.json -sigfile decoded.sig"
+}
