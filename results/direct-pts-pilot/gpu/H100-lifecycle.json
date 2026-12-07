@@ -1,0 +1,12 @@
+{
+  "device_requested": "H100",
+  "requested_utc": "2026-12-07T09:39:49.336033+00:00",
+  "status": "complete",
+  "sandbox": "sb-1U9NuKuHUzLmkerzioa2jG",
+  "created_utc": "2026-12-07T09:39:50.277027+00:00",
+  "exec_code": 0,
+  "output_bytes": 158287,
+  "terminated_code": 137,
+  "finished_utc": "2026-12-07T09:40:02.696472+00:00",
+  "client_lifecycle_seconds": 13.360469254665077
+}

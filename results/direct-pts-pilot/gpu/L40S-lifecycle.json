@@ -1,0 +1,12 @@
+{
+  "device_requested": "L40S",
+  "requested_utc": "2026-12-07T09:39:49.335275+00:00",
+  "status": "complete",
+  "sandbox": "sb-G7HklQq6YToeloddqIk86s",
+  "created_utc": "2026-12-07T09:39:50.274142+00:00",
+  "exec_code": 0,
+  "output_bytes": 158510,
+  "terminated_code": 137,
+  "finished_utc": "2026-12-07T09:39:56.902145+00:00",
+  "client_lifecycle_seconds": 7.566893038805574
+}

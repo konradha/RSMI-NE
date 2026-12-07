@@ -1,0 +1,27 @@
+{
+  "2.711111111111": {
+    "status": "not estimable",
+    "converged_radii": [
+      1,
+      2
+    ],
+    "reason": "fewer than five converged radii"
+  },
+  "3.05": {
+    "status": "not estimable",
+    "converged_radii": [
+      1
+    ],
+    "reason": "fewer than five converged radii"
+  },
+  "3.20": {
+    "status": "not estimable",
+    "converged_radii": [],
+    "reason": "reference not released"
+  },
+  "3.40": {
+    "status": "not estimable",
+    "converged_radii": [],
+    "reason": "reference not released"
+  }
+}

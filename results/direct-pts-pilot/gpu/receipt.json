@@ -1,0 +1,75 @@
+{
+  "study": "direct-pts-pilot-benchmark-v1",
+  "scope": "GPU microbenchmark only; no new reference samples, no physical dynamics output or campaign.",
+  "software": "sm_89 and sm_90 native cubins; nvcc 12.8.93, -O3 -std=c++17 -arch=sm_XX -cubin; Python stdlib CUDA driver API.",
+  "input_packet_sha256": {
+    "b08.npz": "5a5501080a630d1f7b3e8a34ecf2feafb579e133526ae70fb035f4e593f23bfd",
+    "b09.npz": "8242b08c8bf16a39fcb7a91dfde9036b0619e3d3aea250cefb14a306e35e9f46"
+  },
+  "hardware": {
+    "L40S": {
+      "kind": "device",
+      "name": "NVIDIA L40S",
+      "compute_capability": 89,
+      "driver_version": 13050,
+      "sm_count": 142,
+      "device_uuid": "3a7ed7377146bcb7558d1e645c880a38",
+      "warp": 32
+    },
+    "H100": {
+      "kind": "device",
+      "name": "NVIDIA H100 80GB HBM3",
+      "compute_capability": 90,
+      "driver_version": 13050,
+      "sm_count": 132,
+      "device_uuid": "f64aa2f7191e3f658a730f6f7afb593d",
+      "warp": 32
+    }
+  },
+  "qualification": {
+    "L40S": {
+      "kind": "qualified",
+      "cases": 28,
+      "chains_per_case": 4,
+      "full_H_attempts_per_chain": 96,
+      "matched": "all (a,b,integer delta,accept) traces, per-chain accept counts and all final packed interior/halo bytes"
+    },
+    "H100": {
+      "kind": "qualified",
+      "cases": 28,
+      "chains_per_case": 4,
+      "full_H_attempts_per_chain": 96,
+      "matched": "all (a,b,integer delta,accept) traces, per-chain accept counts and all final packed interior/halo bytes"
+    }
+  },
+  "law": "NH H=sum over occupied sites of (occupied NN count minus ideal)^2; ideal A=3,B=5. Independent uniform draws on the periodic Euclidean ball with replacement (native Lemire and counter stream, same site/type = no-op). Positive delta uses U64 < floor(2^64 exp(-beta delta)) with decimal beta. Exterior species frozen. All affected frozen energy terms included via full-torus initialized counts on the first shell.",
+  "warm_fixture": "8 admitted reference parents x 2 fixed centers x 2 starts = 32 templates at each beta and R, cycled for timing only. Immutable initial states restored for each repetition; independent chain and repetition keys. Batch 1 uses only the first unpermuted template; batch >=32 balanced. No cold reference used.",
+  "cold_fixture": "3.20/3.40 synthetic cost controls only: a shuffled fixed-composition 20^3 array, two centers/both starts. NOT aged, equilibrated, or measured cold reference overlap physics.",
+  "oracle": "Independent Python/NumPy full 8000-site energy recomputation before/after every proposed exchange. 100-decimal-digit floor thresholds. Both cards required to match (site a,b, integer delta, accepted) for every step and final type/count bytes on all interior/halo sites, before any timing. 4 chains x 96 attempts x 28 cases = 10,752 attempts per card.",
+  "protocol": "One warmup per case, then 3 repetitions of 256 attempted exchanges per chain per width, reset fixture each time, 3 independent proposal seeds. Acceptance counts unlike moves actually accepted; all no-ops counted in attempted work. Estimates cover these fixtures/acceptance regimes, not late-time acceptance on independent cold physical states.",
+  "rate_definitions": "attempts_per_s = batch*256 / median CUDA-event kernel elapsed seconds. e2e_attempts_per_s = same numerator / median host wall seconds (H2D states, launch/sync, D2H full state and accepted counts). Per-chain rates divide these observed card rates by the actual batch width. Setup/driver load/allocations/fixture packing/analysis/durable storage not in timing; hardware lifecycle is separate. E2E pays full state transfers every 256 attempts; this frequency is a conservative costing scenario, not the physical checkpoint schedule.",
+  "saturation_definition": "First measured width reaching 90% of the maximum measured whole-device kernel rate. A stronger plateau is reported only if all subsequent widths (at least two additional widths) remain >=90%. Blank = plateau not certified, NOT saturation at the final width. Last-doubling gains given; no extrapolation above width 32768. The 2048-chain full campaign cell has its own exact measured throughput.",
+  "price_usd_per_gpu_hour_including_declared_host": {
+    "L40S": "2.179900",
+    "H100": "4.479900"
+  },
+  "maximum_usd_admitted": "0.6758547222222222222222222222",
+  "observed_client_lifecycle_compute_usd_at_declared_rates": "0.02120795454146287478191666666",
+  "costing_note": "Client request-to-termination durations multiplied by declared resource rates, not provider invoice. Outbound network blocked. Up to 16 MiB aggregate egress was reserved at full price. Workspace-wide billing not queried; no unrelated account data. Exit 137 is the explicit teardown of sleep after successful measurement exec (exit 0).",
+  "hashes_sha256": {
+    "pts_gpu_measure.py": "5d034cbb458c9a59284f13fd9f0d6034cf17efd5148a3639a61bad0a1e074c50",
+    "pts_gpu_launch.py": "1ace570ca90d3a0c050fbde06a3b21b3097b915d9a3c769c7e162936f827df8f",
+    "pts_gpu_prepare.py": "58908ed0664afb537fc861ef81dc6fd2f5fb2b12839d4a88023fe49210ed2836",
+    "pts_gpu_receipt.py": "23eb7c8150c0e9ff16b9d59799bf3e541de057956421e64e8b817a31d3eb9c71",
+    "pts_gpu_kernel.cu": "088316e0b01ae8e2010a42aec3c69760dfa5a9e685cc2155536088de29ff511b",
+    "admission.json": "f275fdc5fdfd185b3c23713051d5fe675517fb24cf45c10ed6725903c3c5bf5f",
+    "L40S.jsonl": "65144a66493bcd039f8920f9140030332eff2f5462a98640d09f46214f4ed641",
+    "H100.jsonl": "14b5203be012afe4370f7e387eca9d8d54033bc757b78a74c0e22fa13cd081ef",
+    "L40S-lifecycle.json": "64e19b575ae458f89a332d3757de0e0f2cffa8e3c0cbef4a2da50dcf059ee2e9",
+    "H100-lifecycle.json": "72e8d83b270c9227693a87418135d492a3456b927b9f518332bfb7e963da98bf",
+    "throughput.csv": "c272b19b4f54b80016c0f536ee89d1696a2be586e4b8480db48e5e65f65a9706",
+    "saturation.csv": "7cb3002cd3901747cdeecb5359282dea73ffca7d20ddd97747bf3fe7ac934bf0",
+    "receipt-public.pem": "e97a2c985b46da1332fc178ecc8c65f768260ed4e4858ae9a9e2faad151d1c3f"
+  },
+  "attestation": "Self-signed benchmark artifact (ephemeral Ed25519 public key); verifies integrity, not a provider signature or identity. Verify: base64 -d receipt.sig.b64 > /tmp/pts.sig; openssl pkeyutl -verify -pubin -inkey receipt-public.pem -rawin -in receipt.json -sigfile /tmp/pts.sig"
+}

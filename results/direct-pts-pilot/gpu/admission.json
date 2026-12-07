@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-07T09:39:49.053479+00:00",
+  "study": "direct-pts-pilot-benchmark-v1",
+  "image": "im-1aUX0dAUmmZQ583Ohg7Icu",
+  "modal_sdk": "1.6.4",
+  "lifecycle_seconds_max_per_sandbox": 365,
+  "hard_cpu_physical_cores": 1,
+  "hard_memory_gib": 2,
+  "number_of_sandboxes_max": 2,
+  "outbound_network": "blocked",
+  "retry": "none",
+  "egress_allowance_mib_aggregate": 16,
+  "rates": {
+    "gpu_hour_cost_l40s": "1.99000",
+    "mem_gib_hour_cost_sandbox": "0.024000",
+    "cpu_hour_cost_sandbox": "0.141900",
+    "egress_gib_cost": "0.04000",
+    "gpu_hour_cost_h100": "4.29000"
+  },
+  "all_in_price_usd_per_hour": {
+    "L40S": "2.179900",
+    "H100": "4.479900"
+  },
+  "aggregate_usd_max": "0.6758547222222222222222222222",
+  "public_pricing_reference": "https://modal.com/pricing",
+  "payload_sha256": {
+    "fixtures.zip": "bf5a4dc04510de0fb0b813f2e93a5628ec890bbf52ff2658e2c139ae19d724ff",
+    "sm89.cubin": "4192d3a6e153da7f3a53961967510e4739e795aa0689654be627fcfc7fd7a39c",
+    "sm90.cubin": "3d0240b39964128a47a918e7dd92a9581e0f5cd57e784adff9dff8ed7c42ec8a",
+    "pts_gpu_measure.py": "5d034cbb458c9a59284f13fd9f0d6034cf17efd5148a3639a61bad0a1e074c50"
+  },
+  "source_sha256": {
+    "pts_gpu_prepare.py": "58908ed0664afb537fc861ef81dc6fd2f5fb2b12839d4a88023fe49210ed2836",
+    "pts_gpu_kernel.cu": "088316e0b01ae8e2010a42aec3c69760dfa5a9e685cc2155536088de29ff511b",
+    "pts_gpu_launch.py": "1ace570ca90d3a0c050fbde06a3b21b3097b915d9a3c769c7e162936f827df8f"
+  }
+}

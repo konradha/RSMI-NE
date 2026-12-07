@@ -1,0 +1,25 @@
+{
+  "cavity": "R1, 7 sites, composition [2,2,3], nontrivial frozen random exterior",
+  "states": 210,
+  "ordered_proposals": 10290,
+  "incremental_delta_mismatches": 0,
+  "max_abs_detailed_balance_flux_residual": {
+    "0.35": 2.168404344971009e-19,
+    "2.711111111111": 4.2517692235627635e-22,
+    "3.05": 4.025011686249645e-22
+  },
+  "mc_beta": "0.35",
+  "mc_exact_core_q": 0.3213079363856168,
+  "mc_observed_q": 0.32134573800223215,
+  "mc_block_se": 0.0010772659107485655,
+  "mc_blocks": 64,
+  "mc_block_sweeps": 1024,
+  "mc_discard": 1024,
+  "every_997_full_H_checks_noop_reject_accept": [
+    23,
+    31,
+    11
+  ],
+  "threshold": "floor(2^64 exp(-decimal_beta*dE)), strict uint64 comparison, accept all dE<=0",
+  "source_sha256": "49f2395a9007b25fa82a458870140faf35d25129a3969a1ae4cee49ee81648b7"
+}
